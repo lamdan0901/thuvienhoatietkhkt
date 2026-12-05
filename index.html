@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Di sản số · Sáng tạo xanh — Ba phương án giao diện</title>
+<link rel="stylesheet" href="mockup-assets/preview.css">
+<script src="mockup-assets/preview.js" defer></script>
+</head>
+<body>
+  <header class="controls">
+    <div class="review-title"><strong>Di sản số · Sáng tạo xanh</strong><span>So sánh giao diện</span></div>
+    <div class="control-group" aria-label="Phương án thiết kế" role="group">
+      <button type="button" data-variant="porcelain" aria-pressed="true">A · Men lam</button>
+      <button type="button" data-variant="clay" aria-pressed="false">B · Sắc đất</button>
+      <button type="button" data-variant="garden" aria-pressed="false">C · Xưởng xanh</button>
+    </div>
+    <div class="control-group" aria-label="Trang xem trước" role="group">
+      <button type="button" data-select-page="home" aria-pressed="true">Trang chủ</button>
+      <button type="button" data-select-page="workshop" aria-pressed="false">Sáng tạo xanh</button>
+    </div>
+    <div class="control-group" aria-label="Thiết bị xem trước" role="group">
+      <button type="button" data-device="desktop" aria-pressed="true">Máy tính</button>
+      <button type="button" data-device="mobile" aria-pressed="false">Điện thoại</button>
+    </div>
+  </header>
+  <div class="preview-frame" id="preview-frame" data-device="desktop">
+    <div id="site" class="site" data-variant="porcelain"></div>
+  </div>
+</body>
+</html>
