@@ -22,8 +22,7 @@
   --ink: #212121;
   --muted: #4d5a53;
   --line: rgba(36, 75, 59, 0.2);
-  /* Set from the real header and guide-bar heights by the script at the bottom. */
-  --header-h: 4rem;
+  /* Set from the real guide-bar height by the script at the bottom. */
   --gnav-h: 3.5rem;
   --pad: clamp(1rem, 4vw, 3rem);
 
@@ -35,7 +34,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
 body {
   margin: 0;
   background: var(--cream);
@@ -56,43 +55,6 @@ a { color: inherit; }
   background: var(--forest); color: var(--cream); padding: 0.6rem 1rem; border-radius: 4px;
 }
 .skip:focus { top: 0.5rem; }
-
-/* ---------- Header ---------- */
-.site-header {
-  position: sticky; top: 0; z-index: 50;
-  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
-  padding: 0.7rem clamp(1rem, 4vw, 3rem);
-  background: var(--cream);
-  border-bottom: 2px solid var(--gold);
-}
-.brand {
-  display: inline-flex; align-items: center; gap: 0.6rem;
-  font: 700 1.05rem/1 var(--serif); color: var(--forest); text-decoration: none;
-}
-.brand svg { width: 1.9rem; height: 1.9rem; flex: none; }
-.desktop-nav { display: flex; gap: clamp(1rem, 2.4vw, 2rem); }
-.desktop-nav a, .mobile-nav nav a {
-  font-weight: 500; font-size: 0.95rem; color: var(--forest); text-decoration: none;
-  padding: 0.5rem 0; border-bottom: 3px solid transparent;
-}
-.desktop-nav a:hover { border-bottom-color: var(--gold); }
-.desktop-nav a[aria-current="page"], .mobile-nav nav a[aria-current="page"] {
-  border-bottom-color: var(--gold); font-weight: 600;
-}
-.mobile-nav { display: none; position: relative; }
-.mobile-nav summary {
-  list-style: none; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center;
-  padding: 0 1rem; border: 1.5px solid var(--forest); border-radius: 999px;
-  font-weight: 600; color: var(--forest);
-}
-.mobile-nav summary::-webkit-details-marker { display: none; }
-.mobile-nav nav {
-  position: absolute; right: 0; top: calc(100% + 0.6rem); min-width: 15rem;
-  display: grid; gap: 0.2rem; padding: 0.8rem 1.2rem;
-  background: var(--paper); border: 1px solid var(--gold); border-radius: 8px;
-  box-shadow: 0 10px 30px rgba(24, 52, 39, 0.18);
-}
-.mobile-nav nav a { display: block; padding: 0.7rem 0; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -189,9 +151,9 @@ a { color: inherit; }
 
 /* Guides */
 .guides { background: var(--paper); border-block: 1px solid var(--line); }
-/* Guide bar: sticks under the header so every guide, and the way back to the picker, stays one tap away. */
+/* Guide bar: sticks to the top so every guide, and the way back to the picker, stays one tap away. */
 .guide-nav {
-  position: sticky; top: var(--header-h); z-index: 40;
+  position: sticky; top: 0; z-index: 40;
   display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none;
   margin-inline: calc(-1 * var(--pad));
   padding: 0.55rem max(var(--pad), calc((100% + 2 * var(--pad) - 1200px) / 2));
@@ -207,7 +169,7 @@ a { color: inherit; }
 .guide-nav a[aria-current="true"] { background: var(--forest); color: var(--cream); }
 .guide { scroll-margin-top: var(--gnav-h); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: clamp(2.5rem, 5vw, 4rem); }
 .guide + .guide { border-top: 1px solid var(--line); }
-.guide-visual { position: sticky; top: calc(var(--header-h) + var(--gnav-h) + 1rem); align-self: start; display: grid; gap: 1.2rem; }
+.guide-visual { position: sticky; top: calc(var(--gnav-h) + 1rem); align-self: start; display: grid; gap: 1.2rem; }
 .guide-visual .frame { aspect-ratio: 4 / 3.4; box-shadow: 0 10px 26px rgba(24, 52, 39, 0.22); }
 .guide-visual .frame::after { border-color: rgba(247, 242, 232, 0.85); }
 .cap { font-size: 0.82rem; color: var(--muted); margin-top: -0.6rem; }
@@ -290,10 +252,6 @@ a { color: inherit; }
   .guide-visual { position: static; }
   .groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 760px) {
-  .desktop-nav { display: none; }
-  .mobile-nav { display: block; }
-}
 @media (max-width: 560px) {
   /* Phones: the six guides become compact rows so the whole list fits in about two screens. */
   .cards { grid-template-columns: 1fr; gap: 0; }
@@ -317,28 +275,6 @@ a { color: inherit; }
 </head>
 <body>
 <a class="skip" href="#main">Bỏ qua đến nội dung chính</a>
-
-<header class="site-header">
-  <a class="brand" href="https://sites.google.com/view/thuvienhoatietkhkt/trang-ch%E1%BB%A7">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#b28a45" stroke-width="1.8" stroke-linejoin="round"><path d="M20 6c-3.4 4.2-5 8.6-5 13 0 3.4 2 6.4 5 8 3-1.6 5-4.6 5-8 0-4.4-1.6-8.8-5-13Z" fill="#244b3b"/><path d="M6 17c4 .2 7.6 2.2 10 5.6M34 17c-4 .2-7.6 2.2-10 5.6" /><path d="M10 29c3.2-.6 6.2.4 10 4.4 3.8-4 6.8-5 10-4.4"/></g></svg>
-    Thư viện họa tiết
-  </a>
-  <nav class="desktop-nav" aria-label="Điều hướng chính">
-    <a href="https://sites.google.com/view/thuvienhoatietkhkt/trang-ch%E1%BB%A7">Trang chủ</a>
-    <a href="https://sites.google.com/view/thuvienhoatietkhkt/th%C6%B0-vi%E1%BB%87n/th%C6%B0-vi%E1%BB%87n">Thư viện</a>
-    <a href="#top" aria-current="page">Không gian Sáng tạo xanh</a>
-    <a href="https://sites.google.com/view/thuvienhoatietkhkt/g%C3%B3c-chia-s%E1%BA%BB">Góc chia sẻ</a>
-  </nav>
-  <details class="mobile-nav">
-    <summary aria-label="Mở menu">Menu</summary>
-    <nav aria-label="Điều hướng chính">
-      <a href="https://sites.google.com/view/thuvienhoatietkhkt/trang-ch%E1%BB%A7">Trang chủ</a>
-      <a href="https://sites.google.com/view/thuvienhoatietkhkt/th%C6%B0-vi%E1%BB%87n/th%C6%B0-vi%E1%BB%87n">Thư viện</a>
-      <a href="#top" aria-current="page">Không gian Sáng tạo xanh</a>
-      <a href="https://sites.google.com/view/thuvienhoatietkhkt/g%C3%B3c-chia-s%E1%BA%BB">Góc chia sẻ</a>
-    </nav>
-  </details>
-</header>
 
 <main id="main">
   <section class="hero on-dark" id="top">
@@ -819,23 +755,13 @@ a { color: inherit; }
 
 <script>
 (() => {
-  // Sticky bars need the real header and guide-bar heights to line up.
+  // The sticky guide bar sits at the top of the page, so its height decides where anchors land.
   const root = document.documentElement;
-  const header = document.querySelector('.site-header');
   const gnav = document.getElementById('guide-nav');
-  const measure = () => {
-    root.style.setProperty('--header-h', header.offsetHeight + 'px');
-    root.style.setProperty('--gnav-h', gnav.offsetHeight + 'px');
-  };
+  const measure = () => root.style.setProperty('--gnav-h', gnav.offsetHeight + 'px');
   measure();
   addEventListener('resize', measure);
   document.fonts && document.fonts.ready.then(measure);
-
-  // Mobile menu: close after choosing a link, on Esc, or on a tap outside.
-  const menu = document.querySelector('.mobile-nav');
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.open = false; }));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
-  document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
 
   // Guide bar: mark the guide being read and keep its chip in view.
   const navLinks = [...gnav.querySelectorAll('a[href^="#guide-"]')];
