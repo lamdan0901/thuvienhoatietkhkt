@@ -7,13 +7,9 @@
 <meta name="description" content="Sáu hướng dẫn biến vật liệu tái chế thành sản phẩm mang họa tiết thời Nguyễn: bảng ghép hình, hộp đựng bút, đèn lồng, móc khóa, quạt tay và trâm cài tóc.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Dancing+Script:wght@600&family=Merriweather:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Dancing+Script:wght@600&family=Merriweather:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Dancing+Script:wght@600&family=Merriweather:wght@400;700&display=swap"></noscript>
 <style>
-/* Images are stored once as custom properties and reused by the hero, cards and guides. */
-:root {
-{{ASSET_VARS}}
-}
-
 :root {
   /* Palette taken from the live Google Site */
   --forest: #244b3b;
@@ -26,6 +22,10 @@
   --ink: #212121;
   --muted: #4d5a53;
   --line: rgba(36, 75, 59, 0.2);
+  /* Set from the real header and guide-bar heights by the script at the bottom. */
+  --header-h: 4rem;
+  --gnav-h: 3.5rem;
+  --pad: clamp(1rem, 4vw, 3rem);
 
   --serif: "Merriweather", Georgia, "Times New Roman", serif;
   --sans: "Be Vietnam Pro", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
@@ -35,7 +35,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); }
 body {
   margin: 0;
   background: var(--cream);
@@ -122,7 +122,7 @@ a { color: inherit; }
   align-items: center; max-width: 1200px; margin: 0 auto;
   padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem) clamp(3.5rem, 7vw, 6rem);
 }
-.hero h1 { color: var(--cream); font-size: clamp(2.2rem, 5vw, 3.7rem); font-weight: 700; letter-spacing: -0.01em; }
+.hero h1 { color: var(--cream); font-size: clamp(2.2rem, 5vw, 3.7rem); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
 .script { font: 600 clamp(1.5rem, 2.6vw, 2rem)/1.3 var(--script); color: var(--gold-hi); margin-top: 0.8rem; }
 .hero .lede { margin-top: 1.4rem; max-width: 34rem; font-size: 1.05rem; color: rgba(247, 242, 232, 0.92); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
@@ -160,19 +160,26 @@ a { color: inherit; }
 .chip[aria-pressed="true"]::before { background: var(--gold-hi); border-color: var(--gold-hi); }
 .picker-status { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; min-height: 2.6rem; margin-bottom: 1.6rem; color: var(--muted); font-size: 0.95rem; }
 .link-btn {
-  background: none; border: 0; padding: 0.5rem 0; font: 600 0.95rem var(--sans); color: var(--forest);
+  background: none; border: 0; padding: 0.5rem 0; min-height: 44px; font: 600 0.95rem var(--sans); color: var(--forest);
   text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
 }
 .link-btn[hidden] { display: none; }
 
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.4vw, 1.8rem); }
-.card { transition: opacity 0.2s, filter 0.2s; }
-.card.is-dim { opacity: 0.42; filter: grayscale(0.5); }
+/* Only the picture dims when a guide is not ready: the words keep full contrast. */
+.card .frame { transition: opacity 0.2s, filter 0.2s; }
+.card.is-dim .frame { opacity: 0.5; filter: grayscale(0.6); }
 .card-link { display: block; text-decoration: none; height: 100%; }
 .card .frame { aspect-ratio: 4 / 3; box-shadow: 0 6px 18px rgba(24, 52, 39, 0.18); }
 .card .frame::after { border-color: rgba(247, 242, 232, 0.8); }
 .card-body { padding-top: 0.9rem; }
-.card h3 { font-size: 1.1rem; }
+.card h3 { font-size: 1.25rem; }
+.need { margin-top: 0.6rem; font-size: 0.88rem; color: var(--muted); }
+.need[hidden] { display: none; }
+.need.is-ready {
+  display: block; width: fit-content; padding: 0.2rem 0.8rem; border-radius: 999px;
+  background: var(--forest); color: var(--gold-hi); font-weight: 600;
+}
 .card-link:hover h3 { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .card .sub { color: var(--muted); font-size: 0.92rem; margin-top: 0.2rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
@@ -182,16 +189,32 @@ a { color: inherit; }
 
 /* Guides */
 .guides { background: var(--paper); border-block: 1px solid var(--line); }
-.guide { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: clamp(2.5rem, 5vw, 4rem); }
+/* Guide bar: sticks under the header so every guide, and the way back to the picker, stays one tap away. */
+.guide-nav {
+  position: sticky; top: var(--header-h); z-index: 40;
+  display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none;
+  margin-inline: calc(-1 * var(--pad));
+  padding: 0.55rem max(var(--pad), calc((100% + 2 * var(--pad) - 1200px) / 2));
+  background: var(--paper); border-block: 1px solid var(--gold);
+}
+.guide-nav::-webkit-scrollbar { display: none; }
+.guide-nav a {
+  flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem;
+  border: 1.5px solid var(--forest); border-radius: 999px; background: transparent;
+  font: 500 0.92rem/1 var(--sans); color: var(--forest); text-decoration: none; white-space: nowrap;
+}
+.guide-nav a.back { border-style: dashed; }
+.guide-nav a[aria-current="true"] { background: var(--forest); color: var(--cream); }
+.guide { scroll-margin-top: var(--gnav-h); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: clamp(2.5rem, 5vw, 4rem); }
 .guide + .guide { border-top: 1px solid var(--line); }
-.guide-visual { position: sticky; top: 5.5rem; align-self: start; display: grid; gap: 1.2rem; }
+.guide-visual { position: sticky; top: calc(var(--header-h) + var(--gnav-h) + 1rem); align-self: start; display: grid; gap: 1.2rem; }
 .guide-visual .frame { aspect-ratio: 4 / 3.4; box-shadow: 0 10px 26px rgba(24, 52, 39, 0.22); }
 .guide-visual .frame::after { border-color: rgba(247, 242, 232, 0.85); }
 .cap { font-size: 0.82rem; color: var(--muted); margin-top: -0.6rem; }
 .guide-visual .btn { justify-self: start; }
 .motif-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
 .motif-row li { width: 5.4rem; }
-.motif { display: block; aspect-ratio: 1; border-radius: 4px; background: var(--img) center / cover no-repeat; border: 1px solid var(--gold); }
+.motif { display: block; aspect-ratio: 1; border-radius: 4px; background: var(--forest-deep) var(--img) center / cover no-repeat; border: 1px solid var(--gold); }
 .motif-row b { display: block; margin-top: 0.3rem; font: 600 0.8rem/1 var(--sans); color: var(--forest); }
 .mini-title { font: 600 0.9rem/1.3 var(--sans); color: var(--muted); margin-bottom: 0.6rem; }
 
@@ -199,7 +222,7 @@ a { color: inherit; }
 .guide-head .sub { margin-top: 0.4rem; font-family: var(--serif); font-size: 1.02rem; color: var(--muted); }
 .guide-head .script { color: #8a6726; font-size: 1.6rem; margin-top: 0.4rem; }
 .block { margin-top: 2rem; }
-.block h4 { font-size: 1.1rem; margin-bottom: 0.9rem; }
+.block h4 { font-size: 1.25rem; margin-bottom: 0.9rem; }
 .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .pills li { padding: 0.3rem 0.9rem; border-radius: 4px; background: var(--cream); border: 1px solid var(--line); font-size: 0.93rem; }
 .note { margin-top: 0.8rem; font-size: 0.88rem; color: var(--muted); }
@@ -214,18 +237,20 @@ a { color: inherit; }
 .steps span { display: block; color: var(--ink); }
 .steps li:last-child::before { background: var(--gold-hi); color: var(--forest-deep); }
 
-.tips { margin-top: 2rem; padding: 1.3rem 1.5rem; border-radius: 6px; background: var(--cream); border-left: 4px solid var(--gold); max-width: 38rem; }
+.tips { margin-top: 2rem; padding: 1.3rem 1.5rem; border-radius: 6px; background: var(--cream); border: 1.5px solid var(--gold); max-width: 38rem; }
 .tips h4 { margin-bottom: 0.7rem; }
 .tips li { position: relative; padding-left: 1.6rem; margin-top: 0.4rem; }
 .tips li::before { content: ""; position: absolute; left: 0.15rem; top: 0.45rem; width: 0.55rem; height: 0.3rem; border-left: 2.5px solid var(--leaf); border-bottom: 2.5px solid var(--leaf); transform: rotate(-45deg); }
-.closing { margin-top: 1rem; font: 600 1.45rem/1.35 var(--script); color: var(--forest); }
+.closing { margin-top: 1rem; font: 700 1.05rem/1.55 var(--serif); color: var(--forest); }
+.guide-foot { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 2.2rem; }
+.guide-foot a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--forest); text-underline-offset: 4px; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
 
 /* Motif groups */
 .groups { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
 .group a { display: block; text-decoration: none; }
 .group .frame { aspect-ratio: 3 / 4; box-shadow: 0 6px 18px rgba(24, 52, 39, 0.2); }
 .group .frame::after { border-color: rgba(247, 242, 232, 0.8); }
-.group h3 { margin-top: 0.8rem; font-size: 1rem; }
+.group h3 { margin-top: 0.8rem; font-size: 1.1rem; }
 .group a:hover h3 { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .group p { color: var(--muted); font-size: 0.88rem; }
 .section-foot { margin-top: 2rem; }
@@ -270,7 +295,16 @@ a { color: inherit; }
   .mobile-nav { display: block; }
 }
 @media (max-width: 560px) {
-  .cards { grid-template-columns: 1fr; }
+  /* Phones: the six guides become compact rows so the whole list fits in about two screens. */
+  .cards { grid-template-columns: 1fr; gap: 0; }
+  .card { border-top: 1px solid var(--line); }
+  .card:last-child { border-bottom: 1px solid var(--line); }
+  .card-link { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; align-items: center; padding: 0.8rem 0; min-height: 44px; }
+  .card .frame { aspect-ratio: 1; box-shadow: none; }
+  .card .frame::after { inset: 4px; }
+  .card-body { padding-top: 0; }
+  .card h3 { font-size: 1.1rem; }
+  .card .tags, .card .go { display: none; }
   .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-inner { grid-template-columns: 1fr; }
   .actions .btn { width: 100%; }
@@ -311,7 +345,7 @@ a { color: inherit; }
     <div class="hero-inner">
       <div class="hero-copy">
         <h1>Không gian Sáng tạo xanh</h1>
-        <p class="script">Gìn giữ di sản – Lan tỏa sáng tạo</p>
+        <p class="script">Gìn giữ di sản, lan tỏa sáng tạo</p>
         <p class="lede">Chọn một họa tiết thời Nguyễn, tìm vật liệu em đang có và biến chúng thành sản phẩm của riêng mình. Mỗi hướng dẫn có các bước rõ ràng và một infographic để xem, tải về và in ra.</p>
         <div class="actions">
           <a class="btn primary" href="#chon-san-pham">Chọn sản phẩm để làm</a>
@@ -331,7 +365,7 @@ a { color: inherit; }
     <div class="wrap">
       <div class="section-head">
         <h2>Em đang có vật liệu gì?</h2>
-        <p>Chọn những thứ em đã có. Các hướng dẫn dùng chúng sẽ sáng lên, em có thể làm ngay mà không phải mua thêm. Kéo và keo dán thì hướng dẫn nào cũng cần.</p>
+        <p>Chọn những thứ em đã có. Hướng dẫn nào đủ vật liệu sẽ có dấu “Làm được ngay”, các hướng dẫn còn lại cho biết em thiếu gì. Kéo và keo dán thì gần như hướng dẫn nào cũng cần.</p>
       </div>
       <div class="chips" role="group" aria-label="Vật liệu em đang có">
 {{CHIPS}}
@@ -352,8 +386,13 @@ a { color: inherit; }
     <div class="wrap">
       <div class="section-head">
         <h2 id="guides-title">Hướng dẫn từng sản phẩm</h2>
-        <p>Các bước dưới đây lấy từ infographic của từng sản phẩm. Muốn in ra lớp học, hãy mở infographic đầy đủ rồi chọn tải về.</p>
+        <p>Mỗi hướng dẫn có vật liệu, các bước làm và một infographic để xem hoặc tải về in cho cả lớp.</p>
       </div>
+    </div>
+    <nav class="guide-nav" id="guide-nav" aria-label="Chuyển nhanh giữa các hướng dẫn">
+{{GUIDE_NAV}}
+    </nav>
+    <div class="wrap">
 {{GUIDES}}
     </div>
   </section>
@@ -391,7 +430,7 @@ a { color: inherit; }
       <p>Nguồn tư liệu: quần thể di tích Cố đô Huế.</p>
     </div>
     <nav aria-label="Liên kết chân trang">
-      <h2>Trên trang web</h2>
+      <h2>Khám phá thêm</h2>
       <ul>
         <li><a href="{{LINK_HOME}}">Trang chủ</a></li>
         <li><a href="{{LINK_LIBRARY}}">Thư viện họa tiết</a></li>
@@ -402,28 +441,90 @@ a { color: inherit; }
   </div>
 </footer>
 
+<!-- Images are stored once as custom properties and reused by the hero, cards and guides.
+     They sit here, after the page text, so the text paints before the multi-megabyte image data arrives;
+     until then every image slot shows its dark fallback colour. -->
+<style>
+:root {
+{{ASSET_VARS}}
+}
+</style>
+
 {{VIEWERS}}
 
 <script>
 (() => {
-  // Material picker: highlight guides that use at least one chosen material.
+  // Sticky bars need the real header and guide-bar heights to line up.
+  const root = document.documentElement;
+  const header = document.querySelector('.site-header');
+  const gnav = document.getElementById('guide-nav');
+  const measure = () => {
+    root.style.setProperty('--header-h', header.offsetHeight + 'px');
+    root.style.setProperty('--gnav-h', gnav.offsetHeight + 'px');
+  };
+  measure();
+  addEventListener('resize', measure);
+  document.fonts && document.fonts.ready.then(measure);
+
+  // Mobile menu: close after choosing a link, on Esc, or on a tap outside.
+  const menu = document.querySelector('.mobile-nav');
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.open = false; }));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+  document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+
+  // Guide bar: mark the guide being read and keep its chip in view.
+  const navLinks = [...gnav.querySelectorAll('a[href^="#guide-"]')];
+  const guides = [...document.querySelectorAll('.guide')];
+  let shown = null;
+  function markGuide() {
+    const line = innerHeight * 0.4;
+    let now = null;
+    guides.forEach(g => {
+      const r = g.getBoundingClientRect();
+      if (r.top <= line && r.bottom > line) now = g.id;
+    });
+    if (now === shown) return;
+    shown = now;
+    navLinks.forEach(a => {
+      const here = a.getAttribute('href') === '#' + now;
+      if (here) {
+        a.setAttribute('aria-current', 'true');
+        gnav.scrollTo({ left: a.offsetLeft - gnav.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    });
+  }
+  addEventListener('scroll', markGuide, { passive: true });
+  markGuide();
+
+  // Material picker: a guide is "ready" only when every material it needs is chosen.
   const chips = [...document.querySelectorAll('.chip')];
+  const labels = Object.fromEntries(chips.map(c => [c.dataset.tag, c.textContent.trim()]));
   const cards = [...document.querySelectorAll('.card')];
   const status = document.getElementById('picker-status');
   const clear = document.getElementById('picker-clear');
 
   function update() {
     const on = new Set(chips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => c.dataset.tag));
-    let hits = 0;
+    let ready = 0;
     cards.forEach(card => {
-      const hit = on.size === 0 || card.dataset.uses.split(' ').some(u => on.has(u));
-      hits += hit ? 1 : 0;
-      card.classList.toggle('is-dim', !hit);
+      const uses = card.dataset.uses.split(' ');
+      const missing = uses.filter(u => !on.has(u));
+      const note = card.querySelector('.need');
+      const isReady = on.size > 0 && missing.length === 0;
+      ready += isReady ? 1 : 0;
+      card.classList.toggle('is-dim', on.size > 0 && !isReady);
+      note.hidden = on.size === 0;
+      note.classList.toggle('is-ready', isReady);
+      note.textContent = isReady ? 'Làm được ngay' : 'Còn thiếu: ' + missing.map(m => labels[m].toLowerCase()).join(', ');
       card.querySelectorAll('[data-tag]').forEach(t => t.classList.toggle('is-hit', on.has(t.dataset.tag)));
     });
     status.textContent = on.size === 0
       ? `Đang hiển thị cả ${cards.length} hướng dẫn.`
-      : `${hits} trên ${cards.length} hướng dẫn dùng vật liệu em chọn.`;
+      : ready === 0
+        ? 'Chưa đủ vật liệu cho hướng dẫn nào. Mỗi hướng dẫn cho biết em còn thiếu gì.'
+        : `Em làm được ngay ${ready} trên ${cards.length} hướng dẫn.`;
     clear.hidden = on.size === 0;
   }
 
