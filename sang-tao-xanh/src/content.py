@@ -18,6 +18,7 @@ TAGS = {
     "bottle": "Chai nhựa",
     "wood": "Que gỗ hoặc tre",
     "beads": "Tua rua và hạt",
+    "paint": "Màu vẽ và cọ",
 }
 
 # Motif library: code -> (source file in mockup-assets/patterns, alt text)
@@ -45,20 +46,24 @@ GROUPS = [
 ]
 
 CUT_NOTE = "Dùng dao rọc cẩn thận và cắt trên tấm lót. Nhờ thầy cô hoặc người lớn hỗ trợ nếu cần."
+BOTTLE_NOTE = "Cạnh chai nhựa vừa cắt rất sắc. Nhờ thầy cô hoặc người lớn cắt giúp, rồi mài nhẵn mép bằng giấy nhám hoặc dán băng keo lên mép."
+SCISSORS_NOTE = "Dùng kéo cẩn thận khi cắt giấy và que. Nhờ thầy cô hoặc người lớn hỗ trợ nếu cần."
+WOOD_NOTE = "Que gỗ có thể có dăm. Cắt cẩn thận, mài nhẵn trước khi cài lên tóc và nhờ người lớn hỗ trợ nếu cần."
 
 GUIDES = [
     {
         "key": "puzzle",
+        "short": "Ghép hình",
         "title": "Bảng ghép hình tái chế",
-        "sub": "Họa tiết Nhà Nguyễn",
-        "tagline": "Gìn giữ di sản – Lan tỏa sáng tạo",
+        "sub": "Họa tiết thời Nguyễn",
+        "tagline": "Gìn giữ di sản, lan tỏa sáng tạo",
         "file": "Hướng Dẫn Ghép Hình Họa Tiết Nguyễn.png",
         "alt": "Bảng ghép hình có họa tiết mây nhiều màu và ảnh họa tiết, đặt trên giá gỗ",
         "tags": ["carton"],
         "materials": ["Bìa carton cũ", "Họa tiết (in hoặc vẽ)", "Keo dán", "Kéo, dao rọc", "Bút vẽ trang trí"],
-        "cutting": True,
+        "safety": CUT_NOTE,
         "steps": [
-            ("Chọn họa tiết", "Chọn mẫu họa tiết Nhà Nguyễn phù hợp (ví dụ: BB-001, DV-001)."),
+            ("Chọn họa tiết", "Chọn mẫu họa tiết thời Nguyễn phù hợp (ví dụ: BB-001, DV-001)."),
             ("In hoặc vẽ lại", "In họa tiết hoặc vẽ lại với kích thước phù hợp."),
             ("Tạo mảnh ghép", "Dán lên bìa, vẽ đường ghép và cắt theo nét."),
             ("Lắp ráp", "Sắp xếp các mảnh ghép và hoàn thiện bức tranh."),
@@ -72,14 +77,15 @@ GUIDES = [
     },
     {
         "key": "pen",
+        "short": "Hộp bút",
         "title": "Hộp đựng bút tái chế",
         "sub": "Họa tiết phượng vũ thời Nguyễn",
         "tagline": "Biến rác thải thành tác phẩm nghệ thuật!",
         "file": "Hộp Đựng Bút Tái Chế Họa Tiết Nguyễn.png",
         "alt": "Hộp đựng bút nền đen vẽ họa tiết phượng vàng, đỏ và xanh, cắm nhiều bút",
-        "tags": ["bottle"],
+        "tags": ["bottle", "paint"],
         "materials": ["Chai nhựa (tái chế)", "Màu acrylic (đen, vàng, đỏ, xanh…)", "Cọ vẽ", "Keo dán (nếu cần)", "Kéo", "Giấy nhám (nếu cần)"],
-        "cutting": False,
+        "safety": BOTTLE_NOTE,
         "steps": [
             ("Chuẩn bị chai", "Rửa sạch, lau khô và cắt theo chiều cao mong muốn."),
             ("Sơn nền", "Phủ một lớp sơn đen (hoặc màu tối) để làm nền."),
@@ -99,15 +105,15 @@ GUIDES = [
     },
     {
         "key": "lantern",
+        "short": "Đèn lồng",
         "title": "Đèn lồng họa tiết truyền thống",
         "sub": "Tinh hoa văn hóa Việt trong ánh sáng lung linh",
         "tagline": "Bốn chặng chính: làm khung, chuẩn bị họa tiết, dán giấy, hoàn thiện",
         "file": "Hướng dẫn làm đèn lồng truyền thống Việt Nam.png",
         "alt": "Đèn lồng khung gỗ vuông, giấy vàng dán họa tiết chữ thọ và hoa lá, treo tua rua đỏ",
-        "tags": ["wood", "beads"],
+        "tags": ["wood", "paper", "beads"],
         "materials": ["Que gỗ hoặc tre", "Giấy mờ màu vàng", "Họa tiết in hoặc vẽ", "Kéo", "Keo hoặc hồ dán", "Bút hoặc sơn để tô viền", "Quai treo, tua rua"],
-        "materials_note": "Danh sách tổng hợp từ các bước trong infographic.",
-        "cutting": False,
+        "safety": SCISSORS_NOTE,
         "steps": [
             ("Làm khung đèn", "Dựng khung gỗ, tre hình vuông."),
             ("Chuẩn bị họa tiết", "In hoặc vẽ họa tiết theo mẫu."),
@@ -125,6 +131,7 @@ GUIDES = [
     },
     {
         "key": "keychain",
+        "short": "Móc khóa",
         "title": "Móc khóa tái chế",
         "sub": "Hoa văn thời Nguyễn",
         "tagline": "Nhỏ xinh, đậm chất di sản",
@@ -132,7 +139,7 @@ GUIDES = [
         "alt": "Năm chiếc móc khóa hình hoa sen, chữ thọ và mây treo trên giá gỗ, mỗi chiếc có tua rua",
         "tags": ["paper", "beads"],
         "materials": ["Giấy bìa, giấy màu", "Kéo, dao rọc", "Keo dán", "Dây tua rua, hạt trang trí", "Khoen móc khóa"],
-        "cutting": True,
+        "safety": CUT_NOTE,
         "steps": [
             ("Chọn họa tiết", "Chọn họa tiết phù hợp từ thư viện."),
             ("In hoặc vẽ lại", "In hoặc vẽ họa tiết và cắt theo đường viền."),
@@ -140,7 +147,7 @@ GUIDES = [
             ("Lắp ráp", "Gắn họa tiết với hạt và dây tua rua."),
             ("Gắn móc khóa", "Lắp khoen móc khóa phía trên."),
             ("Hoàn thiện", "Kiểm tra và chỉnh sửa cho chắc chắn."),
-            ("Thành phẩm", "Móc khóa hoa văn Nguyễn – Tái sinh di sản!"),
+            ("Thành phẩm", "Móc khóa hoa văn Nguyễn: tái sinh di sản!"),
         ],
         "tips_title": "Mẹo nhỏ",
         "tips": [
@@ -153,14 +160,15 @@ GUIDES = [
     },
     {
         "key": "fan",
+        "short": "Quạt tay",
         "title": "Quạt tay tái chế",
         "sub": "Hoa văn cung đình thời Nguyễn",
-        "tagline": "Giữ gìn di sản – Lan tỏa sáng tạo",
+        "tagline": "Gìn giữ di sản, lan tỏa sáng tạo",
         "file": "Hướng dẫn làm quạt tay họa tiết cung đình.png",
         "alt": "Quạt tay có rồng vàng giữa nền đỏ, viền mây và hoa sen, cán quạt gắn tua rua đỏ",
         "tags": ["carton", "paper", "beads"],
         "materials": ["Bìa carton cũ", "Giấy màu, giấy in họa tiết", "Kéo, dao rọc", "Keo dán", "Dây tua rua, hạt trang trí"],
-        "cutting": True,
+        "safety": CUT_NOTE,
         "steps": [
             ("Chọn họa tiết", "Lựa chọn họa tiết rồng, mây hoặc hoa sen từ thư viện."),
             ("In hoặc vẽ lại", "In họa tiết với kích thước phù hợp hoặc vẽ lại."),
@@ -176,14 +184,15 @@ GUIDES = [
     },
     {
         "key": "hairpin",
+        "short": "Trâm cài",
         "title": "Trâm cài tóc tái chế",
         "sub": "Dấu ấn hoa văn thời Nguyễn",
-        "tagline": "Gìn giữ di sản – Lan tỏa sáng tạo",
+        "tagline": "Gìn giữ di sản, lan tỏa sáng tạo",
         "file": "Hướng dẫn làm trâm cài tóc tái chế.png",
         "alt": "Trâm cài tóc bằng que gỗ, đầu trâm hình hoa sen và lá xanh, gắn hạt trai và tua rua xanh",
         "tags": ["wood", "paper", "beads"],
         "materials": ["Que kem gỗ, que gỗ nhỏ", "Giấy màu (in họa tiết)", "Keo dán", "Kéo", "Giấy nhám", "Hạt trang trí (tùy chọn)"],
-        "cutting": False,
+        "safety": WOOD_NOTE,
         "steps": [
             ("Chọn họa tiết", "Lựa chọn họa tiết hoa văn thời Nguyễn phù hợp."),
             ("In hoặc vẽ lại", "In mẫu hoặc tự vẽ họa tiết với kích thước vừa phải."),

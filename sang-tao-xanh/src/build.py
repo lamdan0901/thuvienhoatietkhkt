@@ -14,7 +14,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from content import GROUPS, GUIDES, LINKS, MOTIFS, TAGS, CUT_NOTE  # noqa: E402
+from content import GROUPS, GUIDES, LINKS, MOTIFS, TAGS  # noqa: E402
 from crops import CROPS  # noqa: E402
 
 ROOT = HERE.parent.parent
@@ -67,26 +67,37 @@ def cards_html():
               <h3>{escape(g['title'])}</h3>
               <p class="sub">{escape(g['sub'])}</p>
               <ul class="tags" aria-label="Vật liệu chính">{tags}</ul>
-              <span class="go">Xem {len(g['steps'])} bước</span>
+              <p class="need" hidden></p>
+              <span class="go">Mở hướng dẫn</span>
             </div>
           </a>
         </li>""")
     return "\n".join(out)
 
 
-def guide_html(g):
+def guide_nav_html():
+    back = '      <a class="back" href="#chon-san-pham">Chọn sản phẩm</a>'
+    links = [f'      <a href="#guide-{g["key"]}">{escape(g["short"])}</a>' for g in GUIDES]
+    return "\n".join([back, *links])
+
+
+def guide_foot_html(i):
+    if i + 1 < len(GUIDES):
+        nxt = GUIDES[i + 1]
+        onward = f'<a href="#guide-{nxt["key"]}">Hướng dẫn tiếp theo: {escape(nxt["title"])}</a>'
+    else:
+        onward = '<a href="#hoa-tiet">Tìm họa tiết trong thư viện</a>'
+    return f'<nav class="guide-foot" aria-label="Sau hướng dẫn này"><a href="#chon-san-pham">Chọn sản phẩm khác</a>{onward}</nav>'
+
+
+def guide_html(i, g):
     k = g["key"]
     motifs = "".join(
         f'<li><span class="motif" role="img" style="--img: var(--m-{c.lower()})" aria-label="{escape(MOTIFS[c])}"></span><b>{c}</b></li>'
         for c in g["motifs"]
     )
     materials = "".join(f"<li>{escape(m)}</li>" for m in g["materials"])
-    notes = []
-    if g.get("materials_note"):
-        notes.append(g["materials_note"])
-    if g["cutting"]:
-        notes.append(CUT_NOTE)
-    note = f'<p class="note">{escape(" ".join(notes))}</p>' if notes else ""
+    note = f'<p class="note">{escape(g["safety"])}</p>'
     steps = "".join(f"<li><div><strong>{escape(t)}</strong><span>{escape(c)}</span></div></li>" for t, c in g["steps"])
     tips = ""
     if g["tips_title"]:
@@ -98,7 +109,7 @@ def guide_html(g):
     return f"""      <article class="guide" id="guide-{k}" aria-labelledby="t-{k}">
         <div class="guide-visual">
           <div class="frame"><div class="shot" role="img" style="--img: var(--c-{k})" aria-label="{escape(g['alt'])}"></div></div>
-          <p class="cap">Hình minh họa từ infographic</p>
+          <p class="cap">Hình minh họa, không phải ảnh sản phẩm thật</p>
           <div>
             <p class="mini-title">Gợi ý họa tiết trong thư viện</p>
             <ul class="motif-row">{motifs}</ul>
@@ -121,6 +132,7 @@ def guide_html(g):
             <ol class="steps">{steps}</ol>
           </div>
           {tips}
+          {guide_foot_html(i)}
         </div>
       </article>"""
 
@@ -159,7 +171,8 @@ def main():
         "{{ASSET_VARS}}": asset_vars,
         "{{CHIPS}}": chips_html(),
         "{{CARDS}}": cards_html(),
-        "{{GUIDES}}": "\n".join(guide_html(g) for g in GUIDES),
+        "{{GUIDE_NAV}}": guide_nav_html(),
+        "{{GUIDES}}": "\n".join(guide_html(i, g) for i, g in enumerate(GUIDES)),
         "{{GROUPS}}": groups_html(),
         "{{VIEWERS}}": "\n".join(viewer_html(g, *infographics[g["key"]]) for g in GUIDES),
         "{{COUNT}}": str(len(GUIDES)),
